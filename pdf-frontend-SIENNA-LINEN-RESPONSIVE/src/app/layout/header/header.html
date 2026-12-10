@@ -1,0 +1,72 @@
+<header class="topbar">
+  <div class="topbar-left">
+    <button
+      type="button"
+      class="menu-button"
+      aria-label="Open navigation"
+      aria-controls="app-navigation"
+      (click)="toggleSidebar()"
+    >
+      <i class="bi bi-list" aria-hidden="true"></i>
+    </button>
+
+    <div class="topbar-brand" aria-hidden="true">
+      <span class="brand-mark">RP</span>
+      <span class="brand-copy">
+        <strong>Rajarambapu Patil</strong>
+        <small>Purchase &amp; Procurement</small>
+      </span>
+    </div>
+
+    <div class="search-box global-search">
+      <i class="bi bi-search" aria-hidden="true"></i>
+      <input
+        type="search"
+        class="form-control"
+        placeholder="Search enquiries, suppliers, items..."
+        aria-label="Global search"
+      >
+    </div>
+  </div>
+
+  <div class="topbar-right">
+    <button type="button" class="icon-action" aria-label="Notifications">
+      <i class="bi bi-bell" aria-hidden="true"></i>
+    </button>
+
+    <div class="profile-wrap" (click)="$event.stopPropagation()">
+      <button
+        type="button"
+        class="user-menu"
+        (click)="toggleProfileMenu()"
+        [attr.aria-expanded]="profileOpen"
+        aria-haspopup="menu"
+        [attr.aria-label]="'Account menu for ' + userName"
+      >
+        <span class="user-avatar">{{ userInitials }}</span>
+        <span class="user-copy">
+          <strong>{{ userName }}</strong>
+          <small>{{ userRole }}</small>
+        </span>
+        <i class="bi bi-chevron-down user-caret" [class.open]="profileOpen" aria-hidden="true"></i>
+      </button>
+
+      @if (profileOpen) {
+        <div class="profile-dropdown" role="menu">
+          <div class="profile-dropdown-head">
+            <span class="profile-dropdown-avatar">{{ userInitials }}</span>
+            <div>
+              <strong>{{ userName }}</strong>
+              <small>{{ userRole }}</small>
+            </div>
+          </div>
+          <div class="profile-divider" role="separator"></div>
+          <button type="button" class="profile-action logout-action" role="menuitem" (click)="logout()">
+            <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
+            <span>Log out</span>
+          </button>
+        </div>
+      }
+    </div>
+  </div>
+</header>
